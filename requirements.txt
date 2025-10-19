@@ -1,0 +1,12 @@
+psycopg2-binary
+babel
+Pillow
+lxml
+decorator
+werkzeug
+num2words
+psutil
+pytz
+passlib
+requests
+# note: odoo's own requirements are installed from its requirements.txt during start if present

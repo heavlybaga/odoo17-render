@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: odoo17-render-web
+    env: python
+    branch: main
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "bash start.sh"
+    envVars:
+      - key: DATABASE_HOST
+        fromDatabase:
+          name: odoo-postgres
+          property: host
+      - key: DATABASE_USER
+        fromDatabase:
+          name: odoo-postgres
+          property: user
+      - key: DATABASE_PASSWORD
+        fromDatabase:
+          name: odoo-postgres
+          property: password
+      - key: DATABASE_NAME
+        fromDatabase:
+          name: odoo-postgres
+          property: database
+      - key: DATABASE_PORT
+        fromDatabase:
+          name: odoo-postgres
+          property: port
+databases:
+  - name: odoo-postgres
+    plan: free
+    user: odoo
+    extensions: []
